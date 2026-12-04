@@ -1,0 +1,53 @@
+name: Build Nick Cloud Gaming Windows Installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'nick-cloud-gaming/windows/**'
+      - 'nick-cloud-gaming/README.md'
+      - '.github/workflows/nick-cloud-gaming-windows.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Publish self-contained Windows app
+        shell: pwsh
+        run: |
+          dotnet publish nick-cloud-gaming/windows/NickCloudGamingHost.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o nick-cloud-gaming/windows/publish
+
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "nick-cloud-gaming/windows/NickCloudGaming.iss"
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nick-Cloud-Gaming-Windows-Setup
+          path: nick-cloud-gaming/windows/output/Nick-Cloud-Gaming-Setup.exe
+          if-no-files-found: error
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: nick-cloud-gaming-v0.1.${{ github.run_number }}
+          name: Nick Cloud Gaming v0.1.${{ github.run_number }}
+          generate_release_notes: true
+          files: nick-cloud-gaming/windows/output/Nick-Cloud-Gaming-Setup.exe
