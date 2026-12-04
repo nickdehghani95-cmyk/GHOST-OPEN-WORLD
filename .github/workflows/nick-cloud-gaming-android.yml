@@ -32,9 +32,13 @@ jobs:
           java-version: "17"
 
       - name: Install Android SDK components
+        env:
+          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+          ANDROID_HOME: /usr/local/lib/android/sdk
         run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
+          SDKMANAGER="$ANDROID_SDK_ROOT/cmdline-tools/16.0/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
           echo "sdk.dir=$ANDROID_SDK_ROOT" > moonlight-android/local.properties
           echo "ndk.dir=$ANDROID_SDK_ROOT/ndk/27.2.12479018" >> moonlight-android/local.properties
 
