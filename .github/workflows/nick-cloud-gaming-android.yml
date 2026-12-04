@@ -39,7 +39,7 @@ jobs:
           sdkmanager "ndk;27.2.12479018"
           echo "ndk.dir=$ANDROID_SDK_ROOT/ndk/27.2.12479018" > moonlight-android/local.properties
 
-      - name: Build debug APK
+      - name: Build Android APK
         working-directory: moonlight-android
         run: |
           chmod +x ./gradlew
