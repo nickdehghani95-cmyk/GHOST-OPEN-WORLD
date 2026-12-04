@@ -44,9 +44,9 @@ jobs:
           fi
           echo "Using $SDKMANAGER"
           yes | "$SDKMANAGER" --licenses || true
-          "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
+          "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;29.0.14206865"
           echo "sdk.dir=$SDK_ROOT" > moonlight-android/local.properties
-          echo "ndk.dir=$SDK_ROOT/ndk/27.2.12479018" >> moonlight-android/local.properties
+          echo "ndk.dir=$SDK_ROOT/ndk/29.0.14206865" >> moonlight-android/local.properties
 
       - name: Build Android APK
         working-directory: moonlight-android
