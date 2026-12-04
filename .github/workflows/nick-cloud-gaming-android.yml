@@ -58,6 +58,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Nick-Cloud-Gaming-Android-APK
-          path: moonlight-android/app/build/outputs/apk/debug/*.apk
+          path: moonlight-android/**/build/outputs/apk/**/*.apk
           if-no-files-found: error
           retention-days: 30
