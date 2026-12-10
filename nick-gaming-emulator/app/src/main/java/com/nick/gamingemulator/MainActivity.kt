@@ -2,7 +2,6 @@ package com.nick.gamingemulator
 
 import android.net.Uri
 import android.os.Bundle
-import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -23,34 +22,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 class MainActivity : ComponentActivity() {
-    private var controllerCallback: ((String) -> Unit)? = null
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.statusBarColor = android.graphics.Color.rgb(10, 10, 13)
         window.navigationBarColor = android.graphics.Color.rgb(10, 10, 13)
-        setContent { EmulatorHome { callback -> controllerCallback = callback } }
-    }
-
-    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        val isPad = (event.source and android.view.InputDevice.SOURCE_GAMEPAD) == android.view.InputDevice.SOURCE_GAMEPAD ||
-            (event.source and android.view.InputDevice.SOURCE_JOYSTICK) == android.view.InputDevice.SOURCE_JOYSTICK
-        if (isPad) {
-            val label = when (event.keyCode) {
-                KeyEvent.KEYCODE_BUTTON_A -> "دکمه ✕"
-                KeyEvent.KEYCODE_BUTTON_B -> "دکمه ◯"
-                KeyEvent.KEYCODE_BUTTON_X -> "دکمه □"
-                KeyEvent.KEYCODE_BUTTON_Y -> "دکمه △"
-                KeyEvent.KEYCODE_BUTTON_L1 -> "L1"
-                KeyEvent.KEYCODE_BUTTON_R1 -> "R1"
-                KeyEvent.KEYCODE_BUTTON_START -> "OPTIONS"
-                KeyEvent.KEYCODE_BUTTON_SELECT -> "CREATE"
-                else -> "ورودی دسته (${event.keyCode})"
-            }
-            controllerCallback?.invoke(label)
-            return true
-        }
-        return super.dispatchKeyEvent(event)
+        setContent { EmulatorHome() }
     }
 }
 
@@ -60,13 +36,11 @@ private val Red = Color(0xFFFF343F)
 private val Muted = Color(0xFF9CA3AF)
 
 @Composable
-private fun EmulatorHome(setControllerCallback: (((String) -> Unit) -> Unit)) {
+private fun EmulatorHome() {
     var selectedFile by remember { mutableStateOf("هنوز فایلی انتخاب نشده") }
-    var lastInput by remember { mutableStateOf("منتظر ورودی دسته…") }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         uri?.let { selectedFile = it.lastPathSegment?.substringAfterLast('/') ?: "فایل انتخاب شد" }
     }
-    SideEffect { setControllerCallback { lastInput = it } }
 
     MaterialTheme(colorScheme = darkColorScheme(
         background = Bg, surface = Panel, primary = Red,
@@ -93,20 +67,20 @@ private fun EmulatorHome(setControllerCallback: (((String) -> Unit) -> Unit)) {
                 }
                 Spacer(Modifier.height(12.dp))
                 CardBlock {
-                    Text("دسته بازی", color = Color.White, fontWeight = FontWeight.Bold)
-                    Text("دسته را با بلوتوث یا USB وصل کن", color = Muted, fontSize = 12.sp)
+                    Text("دسته‌های بازی", color = Color.White, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(6.dp))
-                    Text(lastInput, color = Red, fontWeight = FontWeight.SemiBold)
+                    Text("پشتیبانی ورودی دسته به نسخهٔ Android و نوع اتصال وابسته است.", color = Muted, fontSize = 12.sp)
+                    Text("DualSense / دسته‌های Bluetooth و USB", color = Red, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
                 }
             }
             Column(Modifier.weight(1f).fillMaxHeight()) {
                 Text("کنسول‌ها", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(8.dp))
                 val consoles = listOf(
-                    "PlayStation 1" to "نیازمند هسته سازگار",
-                    "PlayStation 2" to "نیازمند هسته سازگار",
-                    "PSP" to "نیازمند هسته سازگار",
-                    "Nintendo Switch" to "در این نسخه فعال نیست",
+                    "PlayStation 1" to "هستهٔ شبیه‌ساز هنوز اضافه نشده",
+                    "PlayStation 2" to "هستهٔ شبیه‌ساز هنوز اضافه نشده",
+                    "PSP" to "هستهٔ شبیه‌ساز هنوز اضافه نشده",
+                    "Nintendo Switch" to "در این نسخه پشتیبانی اجرایی ندارد",
                     "PS3 / PS4 / PS5 / Xbox" to "در این نسخه پشتیبانی اجرایی ندارد"
                 )
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -123,7 +97,7 @@ private fun EmulatorHome(setControllerCallback: (((String) -> Unit) -> Unit)) {
                     }
                 }
                 Spacer(Modifier.height(8.dp))
-                Text("این نسخه لانچر و تست دسته است؛ هنوز شبیه‌ساز داخلی ندارد.", color = Muted, fontSize = 10.sp)
+                Text("این نسخه پوستهٔ لانچر است؛ اجرای بازی تا اضافه‌شدن هسته‌های مجاز فعال نیست.", color = Muted, fontSize = 10.sp)
             }
         }
     }
