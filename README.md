@@ -1,9 +1,15 @@
-# Nick AI Gamer
-Android app prototype for Poco X7 Pro (Android 16), landscape-first UI inspired by the supplied red/black reference image.
+# 👑 فضای اجتماعی امن کودکان 👑
 
-## Build
-Run `gradle :app:assembleDebug` with JDK 17 and Android SDK 35.
-APK output: `app/build/outputs/apk/debug/app-debug.apk`.
+نمونهٔ اولیهٔ اندرویدی فارسی و راست‌چین.
 
-## Current status
-This first build is a UI prototype. Chat replies are explicitly marked as not connected; image generation and secure admin/user management require a separately hosted backend and provider credentials. Do not put API keys in the Android app or repository.
+## امکانات نمایشی
+- خانه با پست‌های نمونه و پسندیدن
+- پیام‌ها و گفت‌وگوی محلی نمایشی
+- صفحهٔ حساب کاربری
+- یادآوری‌های امنیت و حریم خصوصی
+
+## ساخت APK
+در GitHub به Actions بروید، گردش‌کار **Build Android APK** را اجرا کنید و پس از موفقیت، فایل را از بخش Artifacts دریافت کنید.
+
+## ایمنی و محدودیت‌ها
+این نسخه فقط رابط کاربری و داده‌های نمونه دارد. سرور واقعی، ثبت‌نام، ارسال آنلاین پیام/عکس، احراز هویت سرپرست و نظارت انسانی هنوز پیاده‌سازی نشده‌اند. برای استفادهٔ واقعی کودکان آماده نیست. پیش از انتشار باید backend امن، رضایت سرپرست، کنترل دسترسی، گزارش‌دهی و بازبینی انسانی، سیاست نگهداری داده و آزمون امنیتی اضافه شود. اطلاعات واقعی کودکان را در این نسخه وارد نکنید.
