@@ -1,16 +1,15 @@
-package com.nick.aigamer
+package com.nick.kidscommunity
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -23,151 +22,176 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val Red = Color(0xFFE50919)
-private val DeepRed = Color(0xFF7E0710)
-private val Panel = Color(0xFF111114)
-private val Ink = Color(0xFF080809)
-private val Muted = Color(0xFFB8B8BD)
+private val Purple = Color(0xFF6654C8)
+private val Pale = Color(0xFFF4F1FF)
+private val Ink = Color(0xFF24213A)
+private val Muted = Color(0xFF77738D)
+private val CardBg = Color.White
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = android.graphics.Color.BLACK
-        window.navigationBarColor = android.graphics.Color.BLACK
-        requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
-        setContent { NickApp() }
+        setContent { KidsSocialApp() }
+    }
+}
+
+private data class SamplePost(val name: String, val initials: String, val text: String, val likes: Int, val tint: Color)
+
+@Composable
+private fun KidsSocialApp() {
+    var tab by remember { mutableStateOf(0) }
+    var liked by remember { mutableStateOf(setOf<Int>()) }
+    var showSafety by remember { mutableStateOf(false) }
+    val posts = remember {
+        listOf(
+            SamplePost("آرین", "آ", "امروز یک نقاشی از منظومهٔ شمسی کشیدم! 🪐", 12, Color(0xFFE5DFFF)),
+            SamplePost("رها", "ر", "کتاب داستان تازه‌ام خیلی جالب است 📚", 8, Color(0xFFFFE7D8)),
+            SamplePost("پارسا", "پ", "کسی بازی فکری دوست دارد؟ 🧩", 15, Color(0xFFDDF4E8))
+        )
+    }
+    MaterialTheme(colorScheme = lightColorScheme(primary = Purple, background = Pale, surface = CardBg)) {
+        Scaffold(
+            containerColor = Pale,
+            topBar = {
+                Column(Modifier.fillMaxWidth().background(CardBg)) {
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(42.dp).background(Purple, CircleShape), contentAlignment = Alignment.Center) { Text("👑", fontSize = 21.sp) }
+                        Spacer(Modifier.width(10.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text("فضای اجتماعی امن کودکان", color = Ink, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                            Text("دوستی، یادگیری و مهربانی", color = Muted, fontSize = 11.sp)
+                        }
+                        IconButton(onClick = { showSafety = true }) { Icon(Icons.Default.Shield, contentDescription = "ایمنی", tint = Purple) }
+                    }
+                    HorizontalDivider(color = Pale)
+                }
+            },
+            bottomBar = {
+                NavigationBar(containerColor = CardBg) {
+                    NavigationBarItem(selected = tab == 0, onClick = { tab = 0 }, icon = { Icon(Icons.Default.Home, null) }, label = { Text("خانه") })
+                    NavigationBarItem(selected = tab == 1, onClick = { tab = 1 }, icon = { Icon(Icons.Default.Chat, null) }, label = { Text("پیام‌ها") })
+                    NavigationBarItem(selected = tab == 2, onClick = { tab = 2 }, icon = { Icon(Icons.Default.Person, null) }, label = { Text("حساب من") })
+                }
+            }
+        ) { padding ->
+            when (tab) {
+                0 -> FeedScreen(posts, liked, { index -> liked = if (index in liked) liked - index else liked + index }, Modifier.padding(padding))
+                1 -> MessagesScreen(Modifier.padding(padding))
+                else -> ProfileScreen(Modifier.padding(padding))
+            }
+        }
+        if (showSafety) {
+            AlertDialog(onDismissRequest = { showSafety = false }, title = { Text("🛡️ راهنمای امنیت") },
+                text = { Text("نام کامل، نشانی، شماره تلفن، رمز عبور یا موقعیت مکانی خود را با دیگران به اشتراک نگذار. اگر کسی ناراحتت کرد، گفتگو را متوقف کن و به یک بزرگسال مورداعتماد خبر بده. این نسخه نمایشی است و پیام‌ها آنلاین ارسال نمی‌شوند.") },
+                confirmButton = { TextButton(onClick = { showSafety = false }) { Text("متوجه شدم") } })
+        }
     }
 }
 
 @Composable
-fun NickApp() {
-    var page by remember { mutableStateOf("خانه") }
-    var prompt by remember { mutableStateOf("") }
-    var message by remember { mutableStateOf("") }
-    var chat by remember { mutableStateOf(listOf("سلام! من Nick AI Gamer هستم. برای شروع پیام بنویس.")) }
-    var adminNotice by remember { mutableStateOf("پنل مدیریت آماده اتصال به سرویس امن است.") }
-    MaterialTheme(colorScheme = darkColorScheme(primary = Red, background = Ink, surface = Panel)) {
-        Row(Modifier.fillMaxSize().background(Ink).padding(8.dp)) {
-            Column(Modifier.weight(1f).fillMaxHeight()) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(8.dp)) {
-                    Box(Modifier.size(52.dp).background(DeepRed, RoundedCornerShape(50)), contentAlignment = Alignment.Center) {
-                        Text("⚔", color = Color.White, fontSize = 28.sp)
-                    }
-                    Spacer(Modifier.width(10.dp))
-                    Column {
-                        Row {
-                            Text("Nick ", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.Black)
-                            Text("AI Gamer", color = Red, fontSize = 27.sp, fontWeight = FontWeight.Black)
-                        }
-                        Text("Your Ultimate AI Assistant", color = Muted, fontSize = 11.sp)
-                    }
+private fun FeedScreen(posts: List<SamplePost>, liked: Set<Int>, onLike: (Int) -> Unit, modifier: Modifier = Modifier) {
+    LazyColumn(modifier.fillMaxSize().padding(horizontal = 14.dp), contentPadding = PaddingValues(vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("سلام دوست خوبم! 🌈", color = Ink, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text("اینجا با مهربانی با هم دوست می‌شویم.", color = Muted, fontSize = 12.sp)
                 }
-                Row(Modifier.fillMaxWidth().padding(vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                    listOf("خانه", "چت هوش مصنوعی", "عکس‌ساز", "پنل ادمین", "تنظیمات").forEach { item ->
-                        Text(item, color = if (page == item) Color.White else Muted,
-                            modifier = Modifier.weight(1f).background(if (page == item) DeepRed else Panel, RoundedCornerShape(9.dp))
-                                .clickable { page = item }.padding(vertical = 10.dp), textAlign = TextAlign.Center, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                AssistChip(onClick = {}, label = { Text("قوانین دوستی") }, leadingIcon = { Icon(Icons.Default.Favorite, null) })
+            }
+        }
+        items(posts.indices.toList()) { index ->
+            val post = posts[index]
+            Card(shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = CardBg), elevation = CardDefaults.cardElevation(1.dp)) {
+                Column(Modifier.fillMaxWidth().padding(14.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(40.dp).background(post.tint, CircleShape), contentAlignment = Alignment.Center) { Text(post.initials, color = Ink, fontWeight = FontWeight.Bold, fontSize = 18.sp) }
+                        Spacer(Modifier.width(9.dp))
+                        Text(post.name, color = Ink, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                        IconButton(onClick = {}) { Icon(Icons.Default.MoreHoriz, contentDescription = "بیشتر", tint = Muted) }
                     }
-                }
-                when (page) {
-                    "چت هوش مصنوعی" -> ChatPanel(chat, message, { message = it }) {
-                        if (message.isNotBlank()) {
-                            chat = chat + "شما: $message" + "Nick AI: سرویس هوش مصنوعی هنوز به سرور متصل نشده است؛ پس از تنظیم اتصال فعال می‌شود."
-                            message = ""
+                    Spacer(Modifier.height(8.dp))
+                    Text(post.text, color = Ink, fontSize = 15.sp)
+                    Spacer(Modifier.height(12.dp))
+                    Box(Modifier.fillMaxWidth().height(100.dp).background(post.tint, RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) { Text("✨", fontSize = 42.sp) }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        TextButton(onClick = { onLike(index) }) {
+                            Icon(if (index in liked) Icons.Default.Favorite else Icons.Default.FavoriteBorder, null, tint = Purple)
+                            Spacer(Modifier.width(5.dp))
+                            Text(if (index in liked) "پسندیدم" else "پسندیدن")
                         }
+                        val likeCount = post.likes + (if (index in liked) 1 else 0)
+                        Text("$likeCount پسند", color = Muted, fontSize = 12.sp)
+                        Spacer(Modifier.weight(1f))
+                        TextButton(onClick = {}) { Icon(Icons.Default.Flag, null); Text("گزارش") }
                     }
-                    "عکس‌ساز" -> ImagePanel(prompt, { prompt = it })
-                    "پنل ادمین" -> AdminPanel(adminNotice) { adminNotice = "برای مدیریت واقعی کاربران، باید سرور و ورود امن مدیر راه‌اندازی شود." }
-                    "تنظیمات" -> InfoPanel()
-                    else -> HomePanel { page = it }
                 }
             }
         }
+        item { Text("این‌ها پست‌های نمونه هستند؛ هنوز هیچ کاربری به اینترنت متصل نیست.", color = Muted, fontSize = 11.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(8.dp)) }
     }
 }
 
 @Composable
-fun HomePanel(open: (String) -> Unit) {
-    Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-        Column(Modifier.weight(1.1f).fillMaxHeight().background(Panel, RoundedCornerShape(14.dp)).padding(12.dp)) {
-            Text("Nick AI Gamer  ● آنلاین", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-            Spacer(Modifier.height(12.dp))
-            Text("سلام! 😎", color = Color.White, fontSize = 18.sp)
-            Text("من دستیار هوش مصنوعی Nick AI Gamer هستم.", color = Muted)
-            Spacer(Modifier.weight(1f))
-            Text("برای شروع، یکی از قابلیت‌ها را انتخاب کن.", color = Muted, fontSize = 12.sp)
+private fun MessagesScreen(modifier: Modifier = Modifier) {
+    var selected by remember { mutableStateOf(false) }
+    var draft by remember { mutableStateOf("") }
+    var sent by remember { mutableStateOf(listOf<String>()) }
+    Column(modifier.fillMaxSize().padding(14.dp)) {
+        Text("پیام‌های من", color = Ink, fontSize = 21.sp, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(10.dp))
+        if (!selected) {
+            Card(colors = CardDefaults.cardColors(containerColor = CardBg), shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth().clickable { selected = true }) {
+                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(44.dp).background(Color(0xFFDDF4E8), CircleShape), contentAlignment = Alignment.Center) { Text("س", color = Ink, fontWeight = FontWeight.Bold) }
+                    Spacer(Modifier.width(10.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("سارا (گفت‌وگوی نمونه)", color = Ink, fontWeight = FontWeight.Bold)
+                        Text("سلام! حالت چطوره؟", color = Muted, fontSize = 12.sp)
+                    }
+                    Icon(Icons.Default.ChevronLeft, null, tint = Muted)
+                }
+            }
+        } else {
+            TextButton(onClick = { selected = false }) { Icon(Icons.Default.ArrowForward, null); Text("بازگشت به پیام‌ها") }
+            LazyColumn(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                item { MessageBubble("سلام! حالت چطوره؟", false) }
+                item { MessageBubble("خوبم، ممنون!", true) }
+                items(sent) { MessageBubble(it, true) }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                OutlinedTextField(value = draft, onValueChange = { draft = it }, modifier = Modifier.weight(1f), placeholder = { Text("پیام نمونه...") }, shape = RoundedCornerShape(14.dp), singleLine = true)
+                IconButton(onClick = { if (draft.isNotBlank()) { sent = sent + draft; draft = "" } }) { Icon(Icons.Default.Send, null, tint = Purple) }
+            }
         }
-        Column(Modifier.weight(1.35f), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-            FeatureTile("چت با هوش مصنوعی", "گفت‌وگو و پرسش و پاسخ", Modifier.weight(1f)) { open("چت هوش مصنوعی") }
-            FeatureTile("عکس‌ساز با هوش مصنوعی", "ساخت تصویر از توضیحات متنی", Modifier.weight(1f)) { open("عکس‌ساز") }
-            FeatureTile("پنل ادمین", "تنظیمات و مدیریت", Modifier.weight(1f)) { open("پنل ادمین") }
+        Spacer(Modifier.height(8.dp))
+        Text("گفت‌وگوها در این نسخه فقط روی همین گوشی نمایشی هستند و آنلاین ارسال نمی‌شوند.", color = Muted, fontSize = 11.sp)
+    }
+}
+
+@Composable
+private fun MessageBubble(text: String, mine: Boolean) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = if (mine) Arrangement.End else Arrangement.Start) {
+        Text(text, color = Ink, modifier = Modifier.widthIn(max = 260.dp).background(if (mine) Color(0xFFE7E1FF) else CardBg, RoundedCornerShape(14.dp)).padding(12.dp))
+    }
+}
+
+@Composable
+private fun ProfileScreen(modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxSize().padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Spacer(Modifier.height(18.dp))
+        Box(Modifier.size(82.dp).background(Color(0xFFE5DFFF), CircleShape), contentAlignment = Alignment.Center) { Icon(Icons.Default.Face, null, tint = Purple, modifier = Modifier.size(48.dp)) }
+        Spacer(Modifier.height(10.dp))
+        Text("دوست کوچک", color = Ink, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        Text("حساب نمایشی", color = Muted, fontSize = 12.sp)
+        Spacer(Modifier.height(18.dp))
+        Card(colors = CardDefaults.cardColors(containerColor = CardBg), shape = RoundedCornerShape(16.dp)) {
+            Column(Modifier.padding(16.dp)) {
+                Text("یادآوری مهم", color = Purple, fontWeight = FontWeight.Bold)
+                Text("این برنامه در حال ساخت است. برای ساخت حساب واقعی، اجازه و همراهی سرپرست لازم خواهد بود.", color = Ink)
+            }
         }
-        Column(Modifier.weight(1f).fillMaxHeight().background(Panel, RoundedCornerShape(14.dp)).padding(12.dp)) {
-            Text("👑 پنل ادمین", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
-            Spacer(Modifier.height(12.dp))
-            Text("NickAdmin", color = Color.White)
-            Text("وضعیت: نمایشی", color = Color(0xFF45D36A))
-            Spacer(Modifier.height(12.dp))
-            Text("مدیریت کاربران", color = Muted)
-            Text("مدیریت تصاویر", color = Muted)
-            Text("گزارش فعالیت‌ها", color = Muted)
-        }
-    }
-}
-
-@Composable
-fun FeatureTile(title: String, subtitle: String, modifier: Modifier = Modifier, click: () -> Unit) {
-    Column(modifier.fillMaxWidth().border(1.dp, Red, RoundedCornerShape(13.dp))
-        .background(Panel, RoundedCornerShape(13.dp)).clickable { click() }.padding(12.dp),
-        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-        Text(title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp, textAlign = TextAlign.Center)
-        Spacer(Modifier.height(5.dp))
-        Text(subtitle, color = Muted, fontSize = 11.sp, textAlign = TextAlign.Center)
-    }
-}
-
-@Composable
-fun ChatPanel(chat: List<String>, message: String, onMessage: (String) -> Unit, send: () -> Unit) {
-    Column(Modifier.fillMaxSize().background(Panel, RoundedCornerShape(14.dp)).padding(12.dp)) {
-        Text("چت با هوش مصنوعی", color = Red, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-        LazyColumn(Modifier.weight(1f).fillMaxWidth()) {
-            items(chat) { Text(it, color = Color.White, modifier = Modifier.padding(8.dp).background(Color(0xFF242428), RoundedCornerShape(10.dp)).padding(10.dp)) }
-        }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            BasicTextField(message, onMessage, Modifier.weight(1f).background(Color(0xFF252529), RoundedCornerShape(10.dp)).padding(12.dp), textStyle = androidx.compose.ui.text.TextStyle(color = Color.White), decorationBox = { inner -> if (message.isEmpty()) Text("پیام خود را بنویسید...", color = Muted); inner() })
-            Spacer(Modifier.width(8.dp))
-            Button(onClick = send, colors = ButtonDefaults.buttonColors(containerColor = Red)) { Text("ارسال") }
-        }
-    }
-}
-
-@Composable
-fun ImagePanel(prompt: String, onPrompt: (String) -> Unit) {
-    Column(Modifier.fillMaxSize().background(Panel, RoundedCornerShape(14.dp)).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("عکس‌ساز هوش مصنوعی", color = Red, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-        Text("توضیح تصویر موردنظرت را بنویس:", color = Color.White)
-        BasicTextField(prompt, onPrompt, Modifier.fillMaxWidth().background(Color(0xFF242428), RoundedCornerShape(10.dp)).padding(14.dp), textStyle = androidx.compose.ui.text.TextStyle(color = Color.White), decorationBox = { inner -> if (prompt.isEmpty()) Text("مثلاً یک سامورایی در شهر نئونی...", color = Muted); inner() })
-        Button(onClick = {}, colors = ButtonDefaults.buttonColors(containerColor = Red)) { Text("ساخت تصویر") }
-        Text("برای تولید واقعی تصویر، اتصال امن به سرویس هوش مصنوعی لازم است.", color = Muted, fontSize = 12.sp)
-    }
-}
-
-@Composable
-fun AdminPanel(notice: String, action: () -> Unit) {
-    Column(Modifier.fillMaxSize().background(Panel, RoundedCornerShape(14.dp)).padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("👑 پنل مدیریت", color = Red, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-        Text("مدیریت کاربران • تصاویر • تنظیمات هوش مصنوعی • گزارش فعالیت‌ها", color = Color.White)
-        Text(notice, color = Muted)
-        Button(onClick = action, colors = ButtonDefaults.buttonColors(containerColor = DeepRed)) { Text("وضعیت اتصال") }
-    }
-}
-
-@Composable
-fun InfoPanel() {
-    Column(Modifier.fillMaxSize().background(Panel, RoundedCornerShape(14.dp)).padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("تنظیمات", color = Red, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-        Text("Nick AI Gamer • نسخه آزمایشی 0.1.0", color = Color.White)
-        Text("چیدمان افقی خودکار فعال است.", color = Muted)
-        Text("اتصال سرویس‌های هوش مصنوعی و ورود امن مدیر در مرحله بعد پیکربندی می‌شوند.", color = Muted)
+        Spacer(Modifier.height(12.dp))
+        OutlinedButton(onClick = {}) { Icon(Icons.Default.Report, null); Spacer(Modifier.width(6.dp)); Text("گزارش مشکل") }
     }
 }
