@@ -4,10 +4,10 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 android {
-    namespace = "com.nick.aigamer"
+    namespace = "com.nick.kidscommunity"
     compileSdk = 35
     defaultConfig {
-        applicationId = "com.nick.aigamer"
+        applicationId = "com.nick.kidscommunity"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
