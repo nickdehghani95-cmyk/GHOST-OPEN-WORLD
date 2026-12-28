@@ -4,8 +4,13 @@ const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,500);
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.prepend(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xe8f0df,0x73785a,2));
 const sun=new THREE.DirectionalLight(0xfff1d8,2.1);sun.position.set(-35,55,25);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
-const mat=(color,roughness=1)=>new THREE.MeshStandardMaterial({color,roughness});
-const grass=mat(0x9eae70),roadMat=mat(0x454746),lineMat=mat(0xe7dfb9),yellow=mat(0xd8b33c),red=mat(0xc82e25),glass=mat(0x687d80),rubber=mat(0x202020),rim=mat(0xb8b8b2),bark=mat(0x58452d),leaf=mat(0x355d2d),rockMat=mat(0x75634d);
+const textureLoader=new THREE.TextureLoader();
+function loadPhotoTexture(path,rx,ry){const t=textureLoader.load(path);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),4);return t}
+const grassPhoto=loadPhotoTexture('/textures/grass_path_2_diff_1k.jpg',24,24);
+const asphaltPhoto=loadPhotoTexture('/textures/asphalt_floor_diff_1k.jpg',3,42);
+const rockPhoto=loadPhotoTexture('/textures/rock_ground_diff_1k.jpg',2,2);
+const mat=(color,roughness=1,map=null)=>new THREE.MeshStandardMaterial({color,roughness,map});
+const grass=mat(0xffffff,1,grassPhoto),roadMat=mat(0xffffff,1,asphaltPhoto),lineMat=mat(0xe7dfb9),yellow=mat(0xd8b33c),red=mat(0xc82e25),glass=mat(0x687d80),rubber=mat(0x202020),rim=mat(0xb8b8b2),bark=mat(0x58452d),leaf=mat(0x355d2d),rockMat=mat(0xffffff,1,rockPhoto);
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(800,800),grass);ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
 function roadX(z){return Math.sin(z*.012)*10+Math.sin(z*.031)*2.2}
 const verts=[],indices=[];const segments=420,step=1.5;
