@@ -1,18 +1,14 @@
-# 👑 فضای اجتماعی امن کودکان 👑
+# Pocket Street Racer
 
-نمونهٔ اولیهٔ اندرویدی فارسی و راست‌چین.
+A small landscape-friendly mobile racing game prototype. It includes a start menu, one player car, traffic, distance scoring, pause/restart, and touch controls for steering, gas, and brake.
 
-## امکانات نمایشی
-- خانه با پست‌های نمونه و پسندیدن
-- پیام‌ها و گفت‌وگوی محلی نمایشی
-- صفحهٔ حساب کاربری
-- یادآوری‌های امنیت و حریم خصوصی
+## Build an Android APK with GitHub Actions
 
-## ساخت APK
-در GitHub به Actions بروید، گردش‌کار **Build Android APK** را اجرا کنید و پس از موفقیت، فایل را از بخش Artifacts دریافت کنید.
+1. Open **Actions** and run **Build Android APK** (or push a commit to `main`).
+2. When the workflow succeeds, open its run and download the `Pocket-Street-Racer-APK` artifact.
 
-## ایمنی و محدودیت‌ها
-این نسخه فقط رابط کاربری و داده‌های نمونه دارد. سرور واقعی، ثبت‌نام، ارسال آنلاین پیام/عکس، احراز هویت سرپرست و نظارت انسانی هنوز پیاده‌سازی نشده‌اند. برای استفادهٔ واقعی کودکان آماده نیست. پیش از انتشار باید backend امن، رضایت سرپرست، کنترل دسترسی، گزارش‌دهی و بازبینی انسانی، سیاست نگهداری داده و آزمون امنیتی اضافه شود. اطلاعات واقعی کودکان را در این نسخه وارد نکنید.
+The workflow creates a debug APK for testing. A release-signed APK requires a signing key and secrets configured in GitHub.
 
+## Run locally in a browser
 
-APK workflow updated for the Persian kids social app.
+Open `index.html` in a modern browser. For Android packaging, the workflow uses Capacitor.

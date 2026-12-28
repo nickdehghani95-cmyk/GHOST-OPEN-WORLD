@@ -1,0 +1,16 @@
+{
+  "name": "pocket-street-racer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lightweight mobile racing game wrapped with Capacitor",
+  "scripts": {
+    "build": "node -e \"console.log('Static game ready in www')\"",
+    "cap:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {}
+}
