@@ -1,11 +1,11 @@
 import * as THREE from 'three';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xaab99b);scene.fog=new THREE.Fog(0xaab99b,85,260);
 const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,500);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.prepend(renderer.domElement);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance',precision:'highp'});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.useLegacyLights=false;document.body.prepend(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xe8f0df,0x73785a,2));
-const sun=new THREE.DirectionalLight(0xfff1d8,2.1);sun.position.set(-35,55,25);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const sun=new THREE.DirectionalLight(0xfff1d8,2.1);sun.position.set(-35,55,25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.near=1;sun.shadow.camera.far=180;sun.shadow.bias=-0.00015;sun.shadow.normalBias=0.025;scene.add(sun);
 const textureLoader=new THREE.TextureLoader();
-function loadPhotoTexture(path,rx,ry){const t=textureLoader.load(path);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),4);return t}
+function loadPhotoTexture(path,rx,ry){const t=textureLoader.load(path);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),8);return t}
 const grassPhoto=loadPhotoTexture('/textures/grass_path_2_diff_1k.jpg',24,24);
 const asphaltPhoto=loadPhotoTexture('/textures/asphalt_floor_diff_1k.jpg',3,42);
 const rockPhoto=loadPhotoTexture('/textures/rock_ground_diff_1k.jpg',2,2);
