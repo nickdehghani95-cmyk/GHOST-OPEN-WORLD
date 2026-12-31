@@ -1,6 +1,6 @@
 {
-  "appId": "com.nick.neoncrime",
-  "appName": "NEON CRIME",
+  "appId": "com.nick.everydayworld",
+  "appName": "Everyday World",
   "webDir": "dist",
   "bundledWebRuntime": false
 }
