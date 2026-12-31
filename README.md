@@ -1,30 +1,36 @@
-# NEON CRIME: OPEN CITY
+# EVERYDAY WORLD
 
-An original, mobile-first 3D open-city driving prototype built with Three.js and WebGL 2.
+A mobile-first 3D life-simulation prototype built with Three.js, WebGL 2 and Capacitor. This repository has been repurposed from the previous driving prototype into **Everyday World**.
 
-## Current playable slice
-- Procedurally generated coastal city grid, waterfront, roads, street lights and tower blocks.
-- Third-person follow camera and a drivable fictional sports car.
-- Keyboard and touch controls; landscape-first mobile HUD.
-- PBR materials, ACES tone mapping, soft shadows, fog, environment lighting and restrained bloom.
-- One reachable exploration objective with a completion reward.
-- Adaptive pixel ratio for mobile GPUs.
+## Playable systems in this build
+- Landscape mobile controls and desktop keyboard controls.
+- Switchable third-person follow and free top-down camera.
+- A controllable human character with basic outfit/hair customization.
+- A compact residential neighborhood with a starter home, shop, park and social area.
+- Enterable starter-home interior with interactive bed, shower and kitchen.
+- Four needs: hunger, energy, hygiene and social.
+- Three autonomous residents with simple daily movement and conversations.
+- A starter job loop and in-game currency.
+- Basic build mode: place and rotate furniture.
+- Day/night lighting cycle and weather-state changes.
+- Local save/load using browser storage.
 
 ## Run locally
 ```bash
 npm install
 npm run dev
 ```
-Open the Vite URL in a WebGL 2 capable browser. Build with `npm run build`.
+Open the Vite URL in a WebGL 2-capable browser. Build with `npm run build`.
 
 ## Android APK
-GitHub Actions builds a debug APK on pushes to `main` and manual workflow dispatch. Open **Actions → Build NEON CRIME Android APK**, then download the `NEON-CRIME-Android-APK` artifact or the tagged prerelease.
+The GitHub Actions workflow builds a debug APK on pushes to `main` and manual dispatch. Open **Actions → Build Everyday World Android APK** and download the `EVERYDAY-WORLD-Android-APK` artifact.
 
 ## Controls
-- Desktop: WASD / arrow keys to drive and steer; Space to brake.
-- Touch: left/right steering pads and DRIVE/BRAKE buttons.
+- Desktop: WASD / arrow keys to move, E to interact, C to switch camera, B to toggle build mode, R to rotate furniture.
+- Touch: left movement pad, right look pad, and on-screen interact/camera/build buttons.
+- Tap an activity prompt or nearby object to use it.
 
-## Notes
-This is the first playable vertical slice, not a finished AAA open-world game. Advanced SSR, volumetric clouds, full character systems, traffic AI, story missions and high-resolution authored texture packs are not yet implemented. Rendering quality automatically depends on device GPU/browser support.
+## Scope and limitations
+This is an initial playable vertical slice, not a finished large-scale commercial life simulator. Character models are stylized procedural placeholders; advanced face rigs, full voice/dialogue, complex family trees, large-city streaming, authored animation packs and extensive careers remain future work. Graphics scale with device capability. Android 17 compatibility must be confirmed on a real Android 17 device after installation; CI builds the Android package but cannot certify every handset.
 
-All city geometry and game branding in this prototype are original.
+All project code and generated scene geometry are original.
