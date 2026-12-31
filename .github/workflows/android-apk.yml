@@ -1,10 +1,10 @@
-name: Build NEON CRIME Android APK
+name: Build Everyday World Android APK
 on:
   workflow_dispatch:
   push:
     branches: [ main ]
 permissions:
-  contents: write
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -13,6 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -37,16 +38,6 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NEON-CRIME-Android-APK
+          name: EVERYDAY-WORLD-Android-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-      - name: Publish APK release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: neon-crime-apk-${{ github.run_number }}
-          name: NEON CRIME APK build ${{ github.run_number }}
-          files: android/app/build/outputs/apk/debug/app-debug.apk
-          prerelease: true
-          make_latest: false
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
