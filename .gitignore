@@ -3,3 +3,7 @@ dist/
 android/
 .DS_Store
 *.log
+*.apk
+*.aab
+.idea/
+.vscode/
