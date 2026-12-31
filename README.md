@@ -1,14 +1,30 @@
-# Pocket Street Racer
+# NEON CRIME: OPEN CITY
 
-A small landscape-friendly mobile racing game prototype. It includes a start menu, one player car, traffic, distance scoring, pause/restart, and touch controls for steering, gas, and brake.
+An original, mobile-first 3D open-city driving prototype built with Three.js and WebGL 2.
 
-## Build an Android APK with GitHub Actions
+## Current playable slice
+- Procedurally generated coastal city grid, waterfront, roads, street lights and tower blocks.
+- Third-person follow camera and a drivable fictional sports car.
+- Keyboard and touch controls; landscape-first mobile HUD.
+- PBR materials, ACES tone mapping, soft shadows, fog, environment lighting and restrained bloom.
+- One reachable exploration objective with a completion reward.
+- Adaptive pixel ratio for mobile GPUs.
 
-1. Open **Actions** and run **Build Android APK** (or push a commit to `main`).
-2. When the workflow succeeds, open its run and download the `Pocket-Street-Racer-APK` artifact.
+## Run locally
+```bash
+npm install
+npm run dev
+```
+Open the Vite URL in a WebGL 2 capable browser. Build with `npm run build`.
 
-The workflow creates a debug APK for testing. A release-signed APK requires a signing key and secrets configured in GitHub.
+## Android APK
+GitHub Actions builds a debug APK on pushes to `main` and manual workflow dispatch. Open **Actions → Build NEON CRIME Android APK**, then download the `NEON-CRIME-Android-APK` artifact or the tagged prerelease.
 
-## Run locally in a browser
+## Controls
+- Desktop: WASD / arrow keys to drive and steer; Space to brake.
+- Touch: left/right steering pads and DRIVE/BRAKE buttons.
 
-Open `index.html` in a modern browser. For Android packaging, the workflow uses Capacitor.
+## Notes
+This is the first playable vertical slice, not a finished AAA open-world game. Advanced SSR, volumetric clouds, full character systems, traffic AI, story missions and high-resolution authored texture packs are not yet implemented. Rendering quality automatically depends on device GPU/browser support.
+
+All city geometry and game branding in this prototype are original.

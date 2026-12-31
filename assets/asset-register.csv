@@ -1,4 +1,0 @@
-asset_id,role,source_url,author,license,credit,file_path,format,modifications,verification_state
-grass_path_2,terrain grass texture,https://polyhaven.com/a/grass_path_2,Rob Tuytel,CC0,"Poly Haven",public/textures/grass_path_2_diff_1k.jpg,JPG 1K,"Downloaded at build time; tiled for mobile terrain",source license verified; build download pending
-asphalt_floor,road surface texture,https://polyhaven.com/a/asphalt_floor,eye-candy.xyz,CC0,"Poly Haven",public/textures/asphalt_floor_diff_1k.jpg,JPG 1K,"Downloaded at build time; tiled along road",source license verified; build download pending
-rock_ground,rock and gravel surface texture,https://polyhaven.com/a/rock_ground,Rob Tuytel,CC0,"Poly Haven",public/textures/rock_ground_diff_1k.jpg,JPG 1K,"Downloaded at build time; tiled on low-poly rocks",source license verified; build download pending

@@ -1,1 +1,6 @@
-{"appId":"com.nick.pocketstreetracer","appName":"Pocket Street Racer","webDir":"www","server":{"androidScheme":"https"}}
+{
+  "appId": "com.nick.neoncrime",
+  "appName": "NEON CRIME",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

@@ -1,23 +1,52 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#a5b58a"><title>Pocket Street Racer 3D</title>
-<style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#a5b58a;font-family:Arial,sans-serif;touch-action:none}canvas{display:block;width:100%;height:100%}
-#menu{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#a5b58add;color:#263321;text-align:center}
-h1{font-size:clamp(28px,6vw,48px);margin:0;text-shadow:0 2px #ffffff80}p{margin:0 0 8px}
-button{border:0;border-radius:12px;padding:13px 22px;font-size:18px;font-weight:bold;background:#c82e25;color:white;box-shadow:0 4px #792019;touch-action:none}
-#hud{position:fixed;top:10px;left:12px;color:#fff;text-shadow:0 2px 3px #222;font-weight:bold;font-size:18px;display:none}
-#controls{position:fixed;bottom:14px;left:0;right:0;display:none;justify-content:space-between;align-items:end;padding:0 14px}
-.group{display:flex;gap:10px}.control{width:clamp(58px,12vw,82px);height:clamp(58px,12vw,82px);padding:0;background:#263321cc;border:2px solid #fff9;box-shadow:none;font-size:24px}
-#gas{height:clamp(66px,14vw,92px);background:#c82e25}#brake{height:clamp(66px,14vw,92px);background:#454b52}
-#pause{position:fixed;right:12px;top:10px;display:none;background:#263321cc;padding:8px 14px}
-.hidden{display:none!important}
-</style></head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#080e18" />
+  <meta name="description" content="NEON CRIME: OPEN CITY — a cinematic mobile open-city driving adventure." />
+  <title>NEON CRIME: OPEN CITY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070c14;color:#fff;font-family:Rajdhani,Arial,sans-serif;touch-action:none}canvas{display:block}
+    #game{position:fixed;inset:0}#hud{position:fixed;inset:0;pointer-events:none}
+    .brand{position:absolute;top:18px;left:22px;font:900 19px Orbitron,sans-serif;letter-spacing:2px;text-shadow:0 0 18px #00d9ff}.brand span{color:#ff315d}
+    #mission{position:absolute;top:62px;left:22px;padding:10px 14px;background:#07101dcc;border-left:3px solid #00d9ff;min-width:190px;backdrop-filter:blur(8px)}
+    #mission b{display:block;color:#00d9ff;font:700 11px Orbitron;letter-spacing:1.5px}#mission small{font-size:15px;color:#e5f1ff}
+    #stats{position:absolute;top:18px;right:20px;text-align:right;font:600 13px Orbitron;letter-spacing:1px;color:#d7eaff;text-shadow:0 2px 6px #000}
+    #speed{font:900 27px Orbitron;color:#fff}#speed small{font-size:10px;color:#00d9ff}
+    #hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);padding:7px 12px;border-radius:4px;background:#050a12b8;color:#b9d6e8;font-size:13px;white-space:nowrap}
+    .controls{position:absolute;bottom:24px;left:22px;display:flex;gap:12px;pointer-events:auto}
+    .rightControls{position:absolute;bottom:24px;right:22px;display:flex;gap:12px;pointer-events:auto}
+    .pad{width:62px;height:62px;border:1px solid #74dfff88;border-radius:50%;background:#06111dbb;color:white;font:700 23px Orbitron;display:grid;place-items:center;user-select:none;touch-action:none;box-shadow:0 0 16px #00bfff22}
+    .pad:active,.pad.active{background:#00bfe955;border-color:#00e5ff}
+    .pad.wide{width:72px;height:72px;font-size:12px}.pad.gas{border-color:#ff426d99;color:#ff8da5}
+    #start{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(120deg,#06101bdc,#080b16a8);pointer-events:auto}
+    .panel{width:min(520px,88vw);padding:28px;border:1px solid #25c9ed77;background:#07111bea;box-shadow:0 0 70px #00a9d933;text-align:center}
+    .panel h1{font:900 clamp(24px,5vw,42px) Orbitron;margin:0 0 8px;letter-spacing:2px}.panel h1 span{color:#ff315d}
+    .panel p{color:#b5c9d8;font-size:17px;margin:8px 0 22px}.panel button{background:linear-gradient(90deg,#00b9d8,#007bba);border:0;color:white;padding:13px 28px;font:700 15px Orbitron;letter-spacing:1px}
+    #toast{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);font:700 17px Orbitron;color:#fff;text-shadow:0 0 16px #00dfff;text-align:center;opacity:0;transition:opacity .3s}
+    @media(orientation:portrait){#start:after{content:"برای تجربه بهتر گوشی را افقی بچرخان";position:absolute;bottom:8%;color:#9bc5d8;font-size:14px}}
+    @media(min-width:900px){.pad{width:70px;height:70px}.controls,.rightControls{bottom:30px}}
+  </style>
+</head>
 <body>
-<div id="menu"><h1>POCKET STREET RACER</h1><p>Simple 3D driving</p><button id="start">START</button></div>
-<div id="hud">SPEED <span id="speed">0</span> km/h</div><button id="pause">Ⅱ</button>
-<div id="controls"><div class="group"><button class="control" data-key="left">◀</button><button class="control" data-key="right">▶</button></div><div class="group"><button class="control" id="brake" data-key="brake">BRAKE</button><button class="control" id="gas" data-key="gas">GAS</button></div></div>
+<div id="game"></div>
+<div id="hud">
+  <div class="brand">NEON <span>CRIME</span></div>
+  <div id="mission"><b>ACTIVE OBJECTIVE</b><small id="objective">Reach the neon marker</small></div>
+  <div id="stats"><div id="speed">000 <small>KM/H</small></div><div id="cash">$ 2,500</div><div id="wanted">WANTED ☆☆☆</div></div>
+  <div class="controls">
+    <div class="pad" data-key="left">‹</div><div class="pad" data-key="right">›</div>
+  </div>
+  <div class="rightControls">
+    <div class="pad wide" data-key="brake">BRAKE</div><div class="pad wide gas" data-key="gas">DRIVE</div>
+  </div>
+  <div id="hint">WASD / ARROWS · SPACE BRAKE · TOUCH CONTROLS</div>
+  <div id="toast"></div>
+</div>
+<div id="start"><div class="panel"><h1>NEON <span>CRIME</span></h1><p>OPEN CITY · A new night begins.<br>Explore the coast, drive the streets and find your next objective.</p><button id="play">ENTER THE CITY</button></div></div>
 <script type="module" src="/src/main.js"></script>
 </body></html>
